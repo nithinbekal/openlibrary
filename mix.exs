@@ -3,10 +3,8 @@ defmodule Openlibrary.Mixfile do
 
   def project do
     [app: :openlibrary,
-     version: "0.2.2",
-     elixir: "~> 1.16",
-     build_embedded: Mix.env == :prod,
-     start_permanent: Mix.env == :prod,
+     version: "0.3.0",
+     elixir: "~> 1.17",
      deps: deps(),
      description: "Elixir client for Open Library REST API",
      package: package(),
@@ -15,29 +13,25 @@ defmodule Openlibrary.Mixfile do
 
   def application do
     [
-      applications: [
-      :httpoison,
-      :logger,
-      :poison,
-      ],
-      extra_applications: [:isbn],
+      extra_applications: [:logger],
       mod: {Openlibrary, []}
     ]
   end
 
   defp deps do
     [
-      {:httpoison, "~> 2.2"},
-      {:isbn, "~> 0.1.0"},
+      {:httpoison, "~> 3.0"},
+      {:isbn, "~> 0.2.0"},
       {:poison, "~> 5.0"},
 
       {:ex_doc, "~> 0.40", only: :dev, runtime: false},
+      {:meck, "~> 1.2", only: :test},
     ]
   end
 
   def package do
     [ name: :openlibrary,
-      files: ["lib", "mix.exs"],
+      files: ["lib", "mix.exs", "README.md", "CHANGELOG.md"],
       maintainers: ["Nithin Bekal"],
       licenses: ["MIT"],
       links: %{"Github" => "https://github.com/nithinbekal/openlibrary"},
