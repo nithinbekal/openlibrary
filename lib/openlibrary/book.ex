@@ -19,13 +19,17 @@ defmodule Openlibrary.Book do
       # nil
 
   """
-  def find_by_isbn(isbn) do
-    if ISBN.valid?(isbn) do
-      find_by_bibkey("ISBN:#{isbn}")
+  def find_by_isbn(isbn) when is_binary(isbn) do
+    isbn = String.replace(isbn, "-", "")
+
+    if Regex.match?(~r/\A(?:[0-9]{9}[0-9Xx]|[0-9]{13})\z/, isbn) && ISBN.valid?(isbn) do
+      find_by_bibkey("ISBN:#{String.upcase(isbn)}")
     else
       :invalid_isbn
     end
   end
+
+  def find_by_isbn(_), do: :invalid_isbn
 
   @doc """
   Fetches book information for a list of ISBNs. Returns a map where the keys are

@@ -6,19 +6,13 @@ Work in progress. Currently only supports fetching book information for a given 
 
 ## Installation
 
+Requires Elixir 1.17 and Erlang/OTP 27 or later.
+
 Add `openlibrary` to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do
-  [{:openlibrary, "~> 0.2.2"}]
-end
-```
-
-Ensure `openlibrary` is started before your application:
-
-```elixir
-def application do
-  [applications: [:openlibrary]]
+  [{:openlibrary, "~> 0.3.0"}]
 end
 ```
 
